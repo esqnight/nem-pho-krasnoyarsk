@@ -365,6 +365,16 @@ html{scroll-padding-top:calc(var(--header-h) + 36px + env(safe-area-inset-top,0p
 [hidden]{display:none!important}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
 
+.hero-ornament{position:absolute;z-index:1;left:53.3%;top:32%;width:clamp(218px,21vw,328px);translate:-50% -50%;pointer-events:none;user-select:none}
+.ornament-parallax{position:relative;transform:perspective(700px) translate3d(var(--orbit-x,0px),var(--orbit-y,0px),0) rotateX(var(--orbit-rx,0deg)) rotateY(var(--orbit-ry,0deg))}
+.ornament-parallax::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(223,160,85,.18),rgba(141,61,32,.13) 29%,transparent 66%)}
+.hero-ornament svg{position:relative;display:block;width:100%;height:auto}
+.ornament-ring{transform-origin:160px 160px;animation:ornament-revolve 152s linear infinite}
+.ornament-ring-inner{animation-duration:116s;animation-direction:reverse}
+.ornament-ring text{font-family:var(--ff-mono);font-size:8px;letter-spacing:1.45px;text-rendering:geometricPrecision}
+.hero-ornament.is-outside-view .ornament-ring{animation-play-state:paused}
+@keyframes ornament-revolve{to{transform:rotate(360deg)}}
+
 /* EDITORIAL SECTIONS */
 .section{position:relative;padding:clamp(68px,9vw,136px) var(--gutter);border-top:1px solid rgba(255,255,255,.08)}
 .wrap{width:min(100%,1320px);margin-inline:auto;min-width:0}
@@ -406,8 +416,14 @@ html{scroll-padding-top:calc(var(--header-h) + 36px + env(safe-area-inset-top,0p
 .menu-tabs button:hover{color:var(--ink);border-color:rgba(227,162,74,.6)}
 .menu-tabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--graphite);font-weight:700}
 .menu-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.dish{min-width:0;display:flex;flex-direction:column;min-height:218px;padding:clamp(18px,2.4vw,28px);border:1px solid rgba(255,255,255,.08);border-radius:16px;background:linear-gradient(145deg,rgba(227,162,74,.048),transparent 60%),rgba(255,255,255,.022);box-shadow:0 15px 25px -26px #000;transition:border-color .25s,background-color .25s}
+.dish{--dish-padding:clamp(18px,2.4vw,28px);min-width:0;display:flex;flex-direction:column;min-height:218px;padding:var(--dish-padding);border:1px solid rgba(255,255,255,.08);border-radius:16px;background:linear-gradient(145deg,rgba(227,162,74,.048),transparent 60%),rgba(255,255,255,.022);box-shadow:0 15px 25px -26px #000;transition:border-color .25s,background-color .25s}
 .dish:hover,.dish:focus-within{border-color:rgba(227,162,74,.33);background-color:rgba(227,162,74,.025)}
+.menu-art-symbols{position:absolute;overflow:hidden;pointer-events:none}
+.dish-preview{isolation:isolate;position:relative;display:grid;place-items:center;height:140px;flex:none;margin:calc(-1 * var(--dish-padding)) calc(-1 * var(--dish-padding)) 17px;border-radius:15px 15px 0 0;border-bottom:1px solid rgba(223,160,85,.16);overflow:hidden;background:radial-gradient(ellipse at 50% 82%,rgba(168,84,49,.24),transparent 66%),radial-gradient(ellipse at 71% 7%,rgba(223,160,85,.10),transparent 65%),linear-gradient(132deg,#191411,#221711 60%,#171210)}
+.dish-preview::before,.dish-preview::after{content:"";position:absolute;z-index:-1;width:166px;height:166px;border:1px solid rgba(223,160,85,.10);border-radius:50%;pointer-events:none}
+.dish-preview::after{width:146px;height:146px;border-color:rgba(223,160,85,.055)}
+.dish-preview svg{display:block;width:min(216px,100%);height:112px;opacity:.74;transition:opacity .3s,transform .45s var(--ease)}
+.dish:hover .dish-preview svg,.dish:focus-within .dish-preview svg{opacity:.94;transform:translateY(-2px)}
 .dish-meta{display:flex;align-items:center;gap:9px;justify-content:space-between;font-size:.75rem;font-family:var(--ff-mono);color:var(--ink-soft);margin-bottom:12px}
 .dish-size{min-height:34px;max-width:100%;border:1px solid var(--line);border-radius:7px;background:#211913;color:var(--ink);padding:4px 6px;font:inherit}
 .dish-spice{display:flex;align-items:center;gap:5px;text-align:right}
@@ -506,6 +522,9 @@ html{scroll-padding-top:calc(var(--header-h) + 36px + env(safe-area-inset-top,0p
 .footer nav{display:flex;gap:9px 20px;flex-wrap:wrap}
 
 @media (max-width:1050px){.menu-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:980px){
+  .hero-ornament{position:relative;inset:auto;translate:none;grid-column:1;justify-self:center;width:clamp(154px,26vw,232px);margin-block:-32px;align-self:center}
+}
 @media (max-width:760px){
   .section-head{align-items:start;flex-direction:column;gap:15px}
   .facts-grid,.reviews-grid,.contact-grid{grid-template-columns:minmax(0,1fr)}
@@ -524,6 +543,7 @@ html{scroll-padding-top:calc(var(--header-h) + 36px + env(safe-area-inset-top,0p
   .header .logo{font-size:1.6rem}
   .btn-menu{font-size:.8rem;gap:6px;padding-inline:12px}
   .hero{row-gap:30px}
+  .hero-ornament{margin-block:-21px}
   .hero .eyebrow{font-size:.65rem;letter-spacing:.115em}
   .hero h1 .line > span{display:inline}
   .hero h1{font-size:clamp(2.27rem,9.3vw,3rem)}
@@ -552,6 +572,8 @@ html{scroll-padding-top:calc(var(--header-h) + 36px + env(safe-area-inset-top,0p
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .bento-card{transform:none}
+  .ornament-ring{animation:none}
+  .ornament-parallax,.dish:hover .dish-preview svg,.dish:focus-within .dish-preview svg{transform:none}
   .marquee-track{width:100%;text-align:center}
   .marquee-track span{flex:1;padding-inline:var(--gutter);white-space:normal}
   .marquee-track span + span{display:none}
@@ -604,6 +626,70 @@ html{scroll-padding-top:calc(var(--header-h) + 36px + env(safe-area-inset-top,0p
     <div class="hero-foot" data-reveal>
       <span><i class="dot"></i><span id="openState">Открыто до 21:00</span></span>
       <span>ежедневно 11:00–21:00</span>
+    </div>
+  </div>
+
+  <div class="hero-ornament" id="heroOrnament" aria-hidden="true">
+    <div class="ornament-parallax">
+      <svg viewBox="0 0 320 320" fill="none" focusable="false">
+        <defs>
+          <path id="orbit-hours" d="M39 160a121 121 0 0 1 242 0"/>
+          <path id="orbit-coordinates" d="M67 160a93 93 0 0 0 186 0"/>
+          <path id="orbit-mark" d="M160 22v6m0 264v6"/>
+          <path id="orbit-short-mark" d="M160 25v3m0 264v3"/>
+          <path id="orbit-inner-mark" d="M160 51v5m0 208v5"/>
+          <g id="anise-pod">
+            <path d="M160 160c-5.4-3.2-10-10.2-8.1-18.1 1.1-5.2 4.7-11.5 8.1-17.9 3.5 6.4 7 12.7 8.1 17.9 1.9 7.9-2.7 14.9-8.1 18.1Z" fill="#DFA055" fill-opacity=".045"/>
+            <path d="M160 133c-.9 5.8-4.5 10.3-4 15.9.2 2.7 2.2 5.1 4 6.8m0-16.1c3 2.5 3.4 6.4 1.2 9" opacity=".78"/>
+          </g>
+        </defs>
+        <g class="ornament-ring ornament-ring-outer" stroke="#DFA055" stroke-width="1" opacity=".44">
+          <circle cx="160" cy="160" r="132"/>
+          <use href="#orbit-mark"/>
+          <use href="#orbit-mark" transform="rotate(45 160 160)"/>
+          <use href="#orbit-mark" transform="rotate(90 160 160)"/>
+          <use href="#orbit-mark" transform="rotate(135 160 160)"/>
+          <use href="#orbit-short-mark" transform="rotate(15 160 160)"/>
+          <use href="#orbit-short-mark" transform="rotate(30 160 160)"/>
+          <use href="#orbit-short-mark" transform="rotate(60 160 160)"/>
+          <use href="#orbit-short-mark" transform="rotate(75 160 160)"/>
+          <use href="#orbit-short-mark" transform="rotate(105 160 160)"/>
+          <use href="#orbit-short-mark" transform="rotate(120 160 160)"/>
+          <use href="#orbit-short-mark" transform="rotate(150 160 160)"/>
+          <use href="#orbit-short-mark" transform="rotate(165 160 160)"/>
+          <path d="m63 70 4 4-4 4-4-4Zm194 172 4 4-4 4-4-4Z" fill="#DFA055" fill-opacity=".18"/>
+          <text fill="#DFA055" stroke="none" text-anchor="middle"><textPath href="#orbit-hours" startOffset="50%">11:00 — 21:00</textPath></text>
+        </g>
+        <g class="ornament-ring ornament-ring-inner" stroke="#DFA055" stroke-width="1" opacity=".53">
+          <circle cx="160" cy="160" r="104"/>
+          <use href="#orbit-inner-mark" transform="rotate(30 160 160)"/>
+          <use href="#orbit-inner-mark" transform="rotate(90 160 160)"/>
+          <use href="#orbit-inner-mark" transform="rotate(150 160 160)"/>
+          <circle cx="160" cy="56" r="2" fill="#DFA055"/>
+          <circle cx="160" cy="264" r="2" fill="#DFA055"/>
+          <text fill="#DFA055" stroke="none" text-anchor="middle"><textPath href="#orbit-coordinates" startOffset="50%">56.0106° N, 92.8526° E</textPath></text>
+        </g>
+        <g stroke="#DFA055" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" opacity=".6">
+          <g transform="rotate(12 160 160)">
+            <use href="#anise-pod"/>
+            <use href="#anise-pod" transform="rotate(45 160 160)"/>
+            <use href="#anise-pod" transform="rotate(90 160 160)"/>
+            <use href="#anise-pod" transform="rotate(135 160 160)"/>
+            <use href="#anise-pod" transform="rotate(180 160 160)"/>
+            <use href="#anise-pod" transform="rotate(225 160 160)"/>
+            <use href="#anise-pod" transform="rotate(270 160 160)"/>
+            <use href="#anise-pod" transform="rotate(315 160 160)"/>
+          </g>
+          <circle cx="160" cy="160" r="4" fill="#362315"/>
+          <circle cx="160" cy="160" r="1" fill="#DFA055" stroke="none"/>
+        </g>
+        <g stroke="#DFA055" stroke-width="1" stroke-linecap="round" opacity=".39">
+          <path d="M138 123c-11-9 17-14 9-25-2-3-8-6-7-12m22 31c-6-6 13-13 10-22-1-4-6-6-6-11m16 43c12-4 10-10 5-13-4-3-5-6 1-10"/>
+          <path d="M103 150h7m-3.5-3.5v7M210 176h7m-3.5-3.5v7M127 208h5m-2.5-2.5v5"/>
+          <circle cx="198" cy="199" r="1" fill="#DFA055" stroke="none"/>
+          <circle cx="117" cy="118" r="1" fill="#DFA055" stroke="none"/>
+        </g>
+      </svg>
     </div>
   </div>
 
@@ -676,6 +762,54 @@ html{scroll-padding-top:calc(var(--header-h) + 36px + env(safe-area-inset-top,0p
       <div><p class="kicker">Кухня Nem Pho</p><h2 id="menu-title">Меню <em>бистро.</em></h2></div>
       <a class="outline-button cart-link" href="#checkout"><i data-lucide="shopping-bag"></i><span>Ваш чек</span><span id="menuTotal" class="money">0 ₽</span></a>
     </header>
+    <svg class="menu-art-symbols" width="0" height="0" aria-hidden="true" focusable="false">
+      <symbol id="art-soup" viewBox="0 0 216 120">
+        <g opacity=".44">
+          <path d="M39 101h139M49 107h119m-52-89c-7-7 9-11 6-17m-27 37c7-9-8-12-2-21m9 9c-2-7 8-9 5-15"/>
+          <path d="M53 36h6m-3-3v6m110 39h6m-3-3v6"/>
+        </g>
+        <path d="M58 64c4 17 14 30 31 34h35c17-4 27-17 31-34M89 98l2 4h31l2-4M63 72c5 9 13 15 22 18m56-9c-3 4-7 7-11 9"/>
+        <ellipse cx="106.5" cy="63.5" rx="48.5" ry="12.5"/>
+        <path d="M66 62c6 0 8-5 14-4s8 6 14 6 9-6 15-6 9 6 15 6 9-4 15-3m-67 6c5 4 11-2 16-1s7 4 11 4 7-3 12-3 9 4 14 3m-8-14c3-4 6-7 11-8" opacity=".71"/>
+        <path d="m135 52 29-34 3 2-28 33m5 1 31-28 2 2-28 29"/>
+        <path d="M68 52 81 37a20 20 0 0 0-29-2Zm-13-15a16 16 0 0 1 23 1M68 52l-7-12m7 12V38m0 14 7-11"/>
+      </symbol>
+      <symbol id="art-wok" viewBox="0 0 216 120">
+        <g opacity=".42">
+          <path d="M45 106h126m-105 6h84m-32-93c-5-5 5-9 3-14M95 32c8-6-5-11 0-18m47 23h6m-3-3v6M36 62h6m-3-3v6"/>
+        </g>
+        <path d="M50 67c9 20 26 33 52 33s43-13 53-33m-98 5c10 14 22 21 42 23m-11 5-7 6m34-6 7 6"/>
+        <ellipse cx="102.5" cy="66" rx="52.5" ry="13.5"/>
+        <path d="m151 60 29-18c2-1 4.5-.7 5.6 1.4s.4 4.4-1.5 5.4L155 67m24-22 4 2m-10 1 4 2M51 63l-9-5c-3-1-5 2-2 4l11 7"/>
+        <path d="M64 65c5-5 16-7 23-3s-1 8-10 8c-8 0-6-4 3-6s17-2 22 3-1 7-9 6c-10-2 4-9 10-10s13-1 16 2c4 5-6 8-11 5s9-9 16-9c6 0 12 2 13 5s-6 6-12 4" opacity=".9"/>
+        <path d="M98 59c-2-11-9-16-18-17 1 7 7 14 18 17Zm2 1c2-10 9-16 18-16-2 8-8 13-18 16ZM99 61l-2-19m19 18c5-6 12-7 19-5-3 5-9 7-19 5Z"/>
+        <path d="m84 46 11 10m20-9-11 10m27-1-10 3" opacity=".66"/>
+      </symbol>
+      <symbol id="art-rolls" viewBox="0 0 216 120">
+        <g opacity=".43">
+          <path d="M40 106h136m-113 6h90M52 46h6m-3-3v6m101-13h6m-3-3v6"/>
+        </g>
+        <path d="M44 79 146 59c5-1 7.5 0 10 1.5l8 5 14-3c3-.5 5 1 5 3.2-.2 1.7-1.3 2.6-3 3l-11 2 3 2c2 1 2 3.5-1 4.2L67 100c-3.3.6-6.4 0-8.7-1.6L43 87c-3.8-2.9-3.2-6.7 1-8Z"/>
+        <path d="M41 85v5c0 2.3 1.2 3.5 3.4 5l13.9 9c2.3 1.6 5.4 2.1 8.7 1.4l103-23c2-.5 3.5-1.3 3.5-3v-4m-7-4 9-2m-119 16 8 5" opacity=".62"/>
+        <path d="M60 68 93 50c3-1.7 7.1-.7 9.8 2.4 2.5 3.4 1.4 7.3-1.4 8.8L68 79m26-28c-2 1-2.7 3.4-1.8 5.7m-28 12 29-16m-24 21 28-15"/>
+        <ellipse cx="64" cy="73" rx="5.8" ry="7" transform="rotate(-29 64 73)"/>
+        <path d="M61 72c2-2 3-.4 4 2s2 .8 2-.4m14 8 33-18c3-1.7 7.1-.7 9.8 2.4 2.5 3.4 1.4 7.3-1.4 8.8L89 92m26-28c-2 1-2.7 3.4-1.8 5.7m-28 12 29-16m-24 21 28-15"/>
+        <ellipse cx="85" cy="86" rx="5.8" ry="7" transform="rotate(-29 85 86)"/>
+        <path d="M82 85c2-2 3-.4 4 2s2 .8 2-.4m43-32c1 6 4 10 11 11h7c7-1 10-5 11-11"/>
+        <ellipse cx="145.5" cy="54.5" rx="14.5" ry="5.5"/>
+        <path d="M135 55c3-2 6 3 10 1s7 0 10-1m-19-11 3-5m4 4 1-3" opacity=".7"/>
+      </symbol>
+      <symbol id="art-drink" viewBox="0 0 216 120">
+        <g opacity=".43">
+          <path d="M58 107h100m-80 6h60M63 61h8m-4-4v8m83 7h6m-3-3v6m-4 16h4m-2-2v4"/>
+        </g>
+        <path d="m83 43 6 54c.6 5 10.2 7 19 7s18.4-2 19-7l6-54m-46 1 5 50m1-48 4 51m3-50 2 52m6-52v53m8-53-2 51m9-52-4 50m9-52-5 50"/>
+        <ellipse cx="108" cy="43" rx="25" ry="7"/>
+        <path d="M88 56c7 4 18 4 23 3 7-1 14-2 18-5m-6 20c-2 4-5 4-7 1m-18 8c2-3 5-3 8 0m5-38 10-30 13-6m-19 37 9-29 12-5" opacity=".78"/>
+        <path d="M81 44c-7-2-11-7-13-13 9-3 20-3 28 1 4 2 7 5 8 9-8-2-16-2-23 3Zm-11-11c10-1 19 1 29 7m-21-6 2 8m4-7 3 6m4-4 2 4"/>
+        <path d="m92 61 10-2 3 9-8 4Zm18 4 7-4 6 6-5 7-7-1Zm-5 19 7-4 7 5-3 7-8 1Z" opacity=".74"/>
+      </symbol>
+    </svg>
     <div class="menu-tabs" id="menuTabs" role="tablist" aria-label="Категории меню"></div>
     <div id="menuPanel" role="tabpanel" tabindex="0" aria-labelledby="category-soup"><div class="menu-grid" id="menuGrid"></div></div>
     <noscript><p class="noscript-note">Для интерактивного меню включите JavaScript. Позвонить и заказать можно по номеру <a href="tel:+79607602155">+7 (960) 760-21-55</a>.</p></noscript>
@@ -876,6 +1010,52 @@ html{scroll-padding-top:calc(var(--header-h) + 36px + env(safe-area-inset-top,0p
   resize();
 })();
 
+(() => {
+  const hero = document.getElementById('hero');
+  const ornament = document.getElementById('heroOrnament');
+  const pointerMedia = matchMedia('(min-width: 981px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+  let frame = 0;
+  let x = 0;
+  let y = 0;
+  let targetX = 0;
+  let targetY = 0;
+
+  function move() {
+    x += (targetX - x) * .095;
+    y += (targetY - y) * .095;
+    const resting = Math.abs(targetX - x) + Math.abs(targetY - y) < .003;
+    if (resting) {
+      x = targetX;
+      y = targetY;
+    }
+    ornament.style.setProperty('--orbit-x', `${(x * 13).toFixed(2)}px`);
+    ornament.style.setProperty('--orbit-y', `${(y * 10).toFixed(2)}px`);
+    ornament.style.setProperty('--orbit-rx', `${(-y * 8).toFixed(2)}deg`);
+    ornament.style.setProperty('--orbit-ry', `${(x * 10).toFixed(2)}deg`);
+    frame = resting ? 0 : requestAnimationFrame(move);
+  }
+
+  hero.addEventListener('pointermove', event => {
+    if (!pointerMedia.matches || event.pointerType === 'touch') return;
+    const rect = hero.getBoundingClientRect();
+    targetX = (event.clientX - rect.left) / rect.width * 2 - 1;
+    targetY = (event.clientY - rect.top) / rect.height * 2 - 1;
+    if (!frame) frame = requestAnimationFrame(move);
+  }, { passive: true });
+
+  function reset() {
+    targetX = targetY = 0;
+    if (!frame && (x || y)) frame = requestAnimationFrame(move);
+  }
+
+  hero.addEventListener('pointerleave', reset);
+  pointerMedia.addEventListener('change', reset);
+  new IntersectionObserver(([entry]) => {
+    ornament.classList.toggle('is-outside-view', !entry.isIntersecting);
+    if (!entry.isIntersecting) reset();
+  }).observe(hero);
+})();
+
 const categories = [
   ['soup', 'Супы Фо и Том-Ям'],
   ['wok', 'Лапша Wok и горячее'],
@@ -883,6 +1063,7 @@ const categories = [
   ['lunch', 'Бизнес-ланчи 11:00–15:00'],
   ['drink', 'Напитки и манго-шейки'],
 ];
+const categoryArt = { soup: 'soup', wok: 'wok', snack: 'rolls', lunch: 'rolls', drink: 'drink' };
 
 // 2ГИС: опубликованные фотографии меню и вкладка «Инфо».
 // Edagda (12.02.2026): отдельные блюда и напитки, для которых есть состав и цена.
@@ -1066,6 +1247,7 @@ function renderCategory(active, focus = false) {
     if (selected && focus) tab.focus();
   });
   $('menuPanel').setAttribute('aria-labelledby', `category-${active}`);
+  const preview = `<div class="dish-preview" aria-hidden="true"><svg viewBox="0 0 216 120" fill="none" stroke="#DFA055" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" focusable="false"><use href="#art-${categoryArt[active]}"/></svg></div>`;
   const items = catalog.filter(dish => dish.group === active);
   const byName = new Map();
   items.forEach(dish => {
@@ -1078,7 +1260,7 @@ function renderCategory(active, focus = false) {
     const dots = dish.heat ? (dish.heat === 'Острое блюдо' ? 3 : 2) : (shownHeat ? 1 : 0);
     const spice = shownHeat ? `<span class="dish-spice"><span class="heat-dots" aria-hidden="true">${[1, 2, 3].map(n => `<i class="${n <= dots ? 'hot' : ''}"></i>`).join('')}</span>${shownHeat}</span>` : '';
     const sizes = variants.length > 1 ? `<select class="dish-size" aria-label="Размер порции ${dish.name}">${variants.map(variant => `<option value="${variant.id}">${variant.size}</option>`).join('')}</select>` : `<span>${dish.size}</span>`;
-    return `<article class="dish"><div class="dish-meta">${sizes}${spice}</div><h3>${dish.name}</h3><p>${dish.description}</p>
+    return `<article class="dish">${preview}<div class="dish-meta">${sizes}${spice}</div><h3>${dish.name}</h3><p>${dish.description}</p>
       <div class="dish-bottom"><span class="money">${priceFor(dish.id)}</span><button type="button" class="outline-button" data-add="${dish.id}" aria-label="Добавить в чек: ${dishName(dish)}">+ В чек</button></div></article>`;
   }).join('');
   updateMenuButtons();
